@@ -3,6 +3,7 @@ require("nvchad.configs.lspconfig").defaults()
 
 local lspconfig = require "lspconfig"
 local util = require "lspconfig.util"
+local home = vim.fn.expand("$HOME")
 
 -- EXAMPLE
 local servers = {
@@ -44,9 +45,16 @@ end
 --   on_init = nvlsp.on_init,
 --   capabilities = nvlsp.capabilities,
 -- }
+--
+
+local zls_path = vim.fn.exepath("zls")
+
+if zls_path == "" then
+  zls_path = home .. "/.bin/zls"
+end
 
 lspconfig.zls.setup {
-  cmd = { "/home/dwadp/.local/bin/zls" },
+  cmd = { "/opt/homebrew/bin/zls" },
   filetypes = { "zig" },
   root_dir = util.root_pattern("build.zig", ".git"),
   on_attach = nvlsp.on_attach,
