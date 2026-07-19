@@ -5,5 +5,5 @@ window-decoration = none
 # Download the theme files here: https://github.com/m1yon/ghostty-night-owl
 theme = NightOwlDark
 
-font-family = "Monaspace Neon"
-font-size = 11
+font-family = "Monaspace Neon NF"
+font-size = 12
