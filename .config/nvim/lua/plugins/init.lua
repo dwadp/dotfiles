@@ -56,6 +56,24 @@ return {
   },
 
   {
+    "nvim-tree/nvim-tree.lua",
+    opts = function()
+      local conf = require "nvchad.configs.nvimtree"
+
+      conf.filters = {
+        dotfiles = false,
+        git_ignored = false,
+      }
+
+      conf.git = {
+        enable = true,
+      }
+
+      return conf
+    end,
+  },
+
+  {
     "nvim-telescope/telescope.nvim",
     config = function()
       require "configs.telescope"
