@@ -1,9 +1,12 @@
 background-opacity = 0.95
 background-blur = true
-window-decoration = none
+window-decoration = auto
 
 # Download the theme files here: https://github.com/m1yon/ghostty-night-owl
 theme = NightOwlDark
 
 font-family = "Monaspace Neon NF"
 font-size = 12
+
+custom-shader = shaders/cursor_smear.glsl
+window-vsync = true
