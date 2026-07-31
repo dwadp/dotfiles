@@ -3,7 +3,7 @@ require("nvchad.configs.lspconfig").defaults()
 
 local lspconfig = require "lspconfig"
 local util = require "lspconfig.util"
-local home = vim.fn.expand("$HOME")
+local home = vim.fn.expand "$HOME"
 
 -- EXAMPLE
 local servers = {
@@ -24,6 +24,7 @@ local servers = {
   "jsonls",
   "pylsp",
   "ts_ls",
+  "clangd",
 }
 local nvlsp = require "nvchad.configs.lspconfig"
 
@@ -47,7 +48,7 @@ end
 -- }
 --
 
-local zls_path = vim.fn.exepath("zls")
+local zls_path = vim.fn.exepath "zls"
 
 if zls_path == "" then
   zls_path = home .. "/.bin/zls"
