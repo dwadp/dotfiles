@@ -20,6 +20,10 @@ map({ "n", "t" }, "<leader>th", function()
   require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
 end, { desc = "terminal toggleable horizontal term" })
 
+map("n", "<leader>tt", function()
+  require("nvchad.themes").open()
+end, { desc = "telescope nvchad themes" })
+
 -- Line
 map("n", "<A-k>", ":m .-2<cr>==", { desc = "move current line up" }) -- Alt-k
 map("n", "<A-j>", ":m .+1<cr>==", { desc = "move current line down" }) -- Alt-j
