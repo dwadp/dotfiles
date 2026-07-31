@@ -1,5 +1,9 @@
 return {
   {
+    "FelipeLema/cmp-async-path",
+    url = "https://github.com/FelipeLema/cmp-async-path.git",
+  }, -- Temporary fix until the actual repository gets deleted :')
+  {
     "stevearc/conform.nvim",
     event = "BufWritePre",
     opts = require "configs.conform",
@@ -88,50 +92,9 @@ return {
   },
 
   {
-    "github/copilot.vim",
-    event = "InsertEnter",
-    cmd = {
-      "Copilot",
-    },
-  },
-
-  {
-    "kevinhwang91/nvim-ufo",
-    dependencies = {
-      "kevinhwang91/promise-async",
-    },
-    config = function()
-      vim.keymap.set("n", "zR", require("ufo").openAllFolds)
-      vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
-    end,
-  },
-
-  {
-    "iamcco/markdown-preview.nvim",
-    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-    build = "cd app && yarn install",
-    init = function()
-      vim.g.mkdp_filetypes = { "markdown" }
-    end,
-    ft = { "markdown" },
-  },
-  {
-    "CopilotC-Nvim/CopilotChat.nvim",
-    dependencies = {
-      { "github/copilot.vim" },
-      { "nvim-lua/plenary.nvim", branch = "master" },
-    },
-    cmd = {
-      "CopilotChat",
-      "CopilotChatOpen",
-      "CopilotChatClose",
-      "CopilotChatToggle",
-      "CopilotChatStop",
-      "CopilotChatReset",
-    },
-    build = "make tiktoken",
-    opts = {
-      -- See Configuration section for options
-    },
+    "folke/flash.nvim",
+    event = "VeryLazy",
+    opts = {},
+    keys = {}, -- See mappings.lua
   },
 }

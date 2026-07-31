@@ -1,6 +1,12 @@
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
 
+if vim.fn.executable "tree-sitter" == 0 then
+  vim.schedule(function()
+    vim.notify("tree-sitter CLI is not installed, run: brew install tree-sitter-cli", vim.log.levels.WARN)
+  end)
+end
+
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 

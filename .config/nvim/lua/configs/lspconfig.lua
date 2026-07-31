@@ -1,11 +1,9 @@
 -- load defaults i.e lua_lsp
-require("nvchad.configs.lspconfig").defaults()
+local nvlsp = require "nvchad.configs.lspconfig"
+nvlsp.defaults()
 
-local lspconfig = require "lspconfig"
-local util = require "lspconfig.util"
 local home = vim.fn.expand "$HOME"
 
--- EXAMPLE
 local servers = {
   "html",
   "cssls",
@@ -26,46 +24,17 @@ local servers = {
   "ts_ls",
   "clangd",
 }
-local nvlsp = require "nvchad.configs.lspconfig"
 
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  lspconfig[lsp].setup {
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  }
-end
-
--- lspconfig.biome.setup {
---   cmd = { "biome", "lsp-proxy" },
---   filetypes = { "javascript", "typescript" },
---   root_dir = util.root_pattern("biome.json", "biome.jsonc", "package.json", "package-lock.json"),
---   single_file_support = false,
---   on_attach = nvlsp.on_attach,
---   on_init = nvlsp.on_init,
---   capabilities = nvlsp.capabilities,
--- }
---
-
+-- zls needs a custom cmd path, override it before enabling
 local zls_path = vim.fn.exepath "zls"
-
 if zls_path == "" then
-  zls_path = home .. "/.bin/zls"
+  zls_path = home .. "/.local/bin/zls"
 end
 
-lspconfig.zls.setup {
-  cmd = { "/opt/homebrew/bin/zls" },
+vim.lsp.config("zls", {
+  cmd = { zls_path },
   filetypes = { "zig" },
-  root_dir = util.root_pattern("build.zig", ".git"),
-  on_attach = nvlsp.on_attach,
-  on_init = nvlsp.on_init,
-  capabilities = nvlsp.capabilities,
-}
+  root_markers = { "build.zig", ".git" },
+})
 
--- configuring single server, example: typescript
-lspconfig.ts_ls.setup {
-  on_attach = nvlsp.on_attach,
-  on_init = nvlsp.on_init,
-  capabilities = nvlsp.capabilities,
-}
+vim.lsp.enable(servers)

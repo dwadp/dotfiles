@@ -11,6 +11,15 @@ map("i", "jk", "<ESC>")
 
 map("n", "<leader>q", "<cmd> q <cr>", { desc = "close the current window" })
 
+-- toggleable
+map({ "n", "t" }, "<leader>tv", function()
+  require("nvchad.term").toggle { pos = "vsp", id = "vtoggleTerm" }
+end, { desc = "terminal toggleable vertical term" })
+
+map({ "n", "t" }, "<leader>th", function()
+  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
+end, { desc = "terminal toggleable horizontal term" })
+
 -- Line
 map("n", "<A-k>", ":m .-2<cr>==", { desc = "move current line up" }) -- Alt-k
 map("n", "<A-j>", ":m .+1<cr>==", { desc = "move current line down" }) -- Alt-j
@@ -38,6 +47,28 @@ map(
   "<cmd>lua require('telescope.builtin').lsp_dynamic_workspace_symbols() <cr>",
   { desc = "list all document symbols of the current workspace" }
 )
+
+-- Flash
+local flash = require "flash"
+map({ "n", "x", "o" }, "zk", function()
+  flash.jump()
+end, { desc = "Flash" })
+
+map({ "n", "x", "o" }, "ZK", function()
+  flash.treesitter()
+end, { desc = "Flash Treesitter" })
+
+map("o", "r", function()
+  flash.remote()
+end, { desc = " Remote Flash" })
+
+map({ "o", "x" }, "R", function()
+  flash.treesitter_search()
+end, { desc = "Treesitter Search" })
+
+map("c", "<c-s>", function()
+  flash.toggle()
+end, { desc = "Toggle Flash Search" })
 
 require "configs.git"
 require "configs.term"
