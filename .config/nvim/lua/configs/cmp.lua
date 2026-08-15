@@ -23,11 +23,7 @@ local options = {
     },
 
     ["<Tab>"] = cmp.mapping(function(fallback)
-      local copilot_keys = vim.fn["copilot#Accept"] ""
-
-      if copilot_keys ~= "" and type(copilot_keys) == "string" then
-        vim.api.nvim_feedkeys(copilot_keys, "i", true)
-      elseif cmp.visible() then
+      if cmp.visible() then
         cmp.select_next_item()
       elseif require("luasnip").expand_or_jumpable() then
         require("luasnip").expand_or_jump()
