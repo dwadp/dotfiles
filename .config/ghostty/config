@@ -5,8 +5,32 @@ window-decoration = auto
 # Download the theme files here: https://github.com/m1yon/ghostty-night-owl
 theme = NightOwlDark
 
-font-family = "Monaspace Neon NF"
+font-family = "Monaspace Argon NF"
 font-size = 12
+
+# Enable font ligatures for Monaspace. See https://monaspace.githubnext.com
+# ss01: != and ===
+font-feature = "ss01"
+# ss02: <= and >=
+font-feature = "ss02"
+# ss03: -> and ~>
+font-feature = "ss03"
+# ss04: <> and </>
+font-feature = "ss04"
+# ss05: [| and |] and /\ and \/ and |> and <| and <|> and {| and |}
+font-feature = "ss05"
+# ss06: ### and +++ and &&&
+font-feature = "ss06"
+# ss07: -:- and =:= and :>: and :<: and ::> and <:: and :: and :::
+font-feature = "ss07"
+# ss08: ..= and ..- and ..< and .= and .-
+font-feature = "ss08"
+# ss09: <=> and <<= and =>> and =<< and >>= and => and << and >>
+font-feature = "ss09"
+# ss10: #[ and #( and #![
+font-feature = "ss010"
+# liga: //, ..., ||
+font-feature = "liga"
 
 custom-shader = shaders/cursor_smear.glsl
 window-vsync = true
