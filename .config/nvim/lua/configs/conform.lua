@@ -10,6 +10,7 @@ local options = {
     json = { "prettier" },
     html = { "prettier" },
     js = { "biome" },
+    python = { "ruff" },
   },
 
   format_on_save = {

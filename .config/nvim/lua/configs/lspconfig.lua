@@ -20,9 +20,10 @@ local servers = {
   "cmake",
   "dockerls",
   "jsonls",
-  "pylsp",
   "ts_ls",
   "clangd",
+  "ty",
+  "ruff",
 }
 
 -- zls needs a custom cmd path, override it before enabling
