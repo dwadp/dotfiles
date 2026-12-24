@@ -1,1 +1,11 @@
 .config/alacritty/themes
+
+# macOS
+.DS_Store
+
+# Credentials written by apps into ~/.config
+/.config/gcloud/
+/.config/gh/
+/.config/rclone/
+/.config/mendeley-mcp/
+/.config/github-copilot/
